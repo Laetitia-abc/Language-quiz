@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>法语介词缩合练习：au 或 à la</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f4f6fb;
+    color: #1f2937;
+    line-height: 1.6;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 14px 96px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 18px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .header-card h1 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    line-height: 1.35;
+  }
+  .objective {
+    margin: 0;
+    padding: 10px 12px;
+    background: #eef6ff;
+    border-left: 4px solid #2563eb;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .progress-wrap { margin-top: 14px; }
+  .progress-bar {
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #3b82f6, #1d4ed8);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .progress-text {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #4b5563;
+  }
+  .question-list { margin-top: 14px; }
+  .question-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 14px 0;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+    border: 1px solid transparent;
+  }
+  .question-card.missing {
+    border-color: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+  }
+  .q-title {
+    font-weight: 700;
+    color: #1d4ed8;
+    font-size: 15px;
+  }
+  .sentence {
+    font-size: 18px;
+    line-height: 1.7;
+    margin: 10px 0 14px;
+  }
+  .blank {
+    display: inline-block;
+    min-width: 78px;
+    border-bottom: 2px solid #2563eb;
+    margin: 0 4px;
+    text-align: center;
+  }
+  .options {
+    display: grid;
+    gap: 10px;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 12px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  }
+  .option:active { transform: scale(0.995); }
+  .option:hover {
+    border-color: #93c5fd;
+    background: #f8fafc;
+  }
+  .option.selected {
+    border-color: #2563eb;
+    background: #eff6ff;
+  }
+  .option .marker {
+    width: 24px;
+    height: 24px;
+    flex: 0 0 24px;
+    border-radius: 50%;
+    border: 2px solid #9ca3af;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .option.selected .marker {
+    background: #2563eb;
+    border-color: #2563eb;
+  }
+  .option.correct {
+    border-color: #16a34a;
+    background: #f0fdf4;
+  }
+  .option.correct .marker {
+    background: #16a34a;
+    border-color: #16a34a;
+  }
+  .option.wrong {
+    border-color: #dc2626;
+    background: #fef2f2;
+  }
+  .option.wrong .marker {
+    background: #dc2626;
+    border-color: #dc2626;
+  }
+  .option.disabled { cursor: default; }
+  .option.disabled:hover { background: inherit; }
+  .explanation {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.65;
+  }
+  .explanation p { margin: 6px 0; }
+  .your-answer { font-weight: 600; }
+  .correct-text { color: #15803d; }
+  .wrong-text { color: #b91c1c; }
+  .why-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+  }
+  .why-list li { margin: 5px 0; }
+  .why-correct { color: #15803d; }
+  .why-wrong { color: #991b1b; }
+  .result-card {
+    background: #fff;
+    border-radius: 16px;
+    padding: 20px;
+    margin: 16px 0;
+    text-align: center;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  }
+  .result-card h2 {
+    margin: 0 0 8px;
+    font-size: 20px;
+  }
+  .score {
+    font-size: 34px;
+    font-weight: 800;
+    color: #1d4ed8;
+    line-height: 1.2;
+  }
+  .score-total {
+    font-size: 18px;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .result-tip {
+    color: #475569;
+    margin: 8px 0 14px;
+  }
+  .result-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: #2563eb;
+    color: #fff;
+  }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-secondary {
+    background: #fff;
+    color: #2563eb;
+    border: 1.5px solid #2563eb;
+  }
+  .btn-secondary:hover { background: #eff6ff; }
+  .action-bar {
+    position: sticky;
+    bottom: 12px;
+    display: flex;
+    justify-content: center;
+    margin-top: 18px;
+    z-index: 20;
+  }
+  .submit-btn {
+    width: 100%;
+    max-width: 380px;
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+  }
+  .error-banner {
+    display: none;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    padding: 10px 12px;
+    border-radius: 10px;
+    margin: 12px 0 0;
+    font-size: 14px;
+  }
+  .error-banner.show { display: block; }
+  @media (max-width: 480px) {
+    .container { padding: 12px 10px 90px; }
+    .sentence { font-size: 17px; }
+    .option { font-size: 15.5px; }
+  }
+</style>
+</head>
+<body>
+<main class="container">
+  <header class="card header-card">
+    <h1>去往地点的介词缩合</h1>
+    <p class="objective"><strong>学习目标：</strong>根据地点名词的冠词选择 <span lang="fr">au</span> 或 <span lang="fr">à la</span>。</p>
+    <div class="progress-wrap">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">已作答 0 / 5</div>
+    </div>
+  </header>
+
+  <div id="errorBanner" class="error-banner" role="alert"></div>
+  <section id="questionList" class="question-list" aria-label="法语介词缩合练习题"></section>
+
+  <section id="resultSection" class="result-card" style="display:none;" aria-live="polite"></section>
+
+  <div class="action-bar" id="actionBar">
+    <button type="button" id="submitBtn" class="btn btn-primary submit-btn">交卷并查看解析</button>
+  </div>
+</main>
+
+<script>
+  const ALL_QUESTIONS = [
+    {
+      sentence: "Je vais ___ cinéma.",
+      options: ["à la", "à le", "au", "à les"],
+      answer: 2,
+      explanation: "cinéma 是阳性单数名词，前面用 le cinéma；à + le 缩合为 au。",
+      why: [
+        "à la 用于阴性单数名词，不能搭配 le cinéma。",
+        "à le 没有缩合；阳性单数地点名词应写作 au。",
+        "au 是 à + le 的缩合形式，与 le cinéma 匹配。",
+        "à les 不是正确缩合；à + les 应写作 aux，且 cinéma 在这里是单数。"
+      ]
+    },
+    {
+      sentence: "Je vais ___ bibliothèque.",
+      options: ["au", "à la", "à le", "à les"],
+      answer: 1,
+      explanation: "bibliothèque 是阴性单数名词，前面用 la bibliothèque；à + la 不缩合，写作 à la。",
+      why: [
+        "au 是 à + le 的缩合，只用于阳性单数名词，不能搭配 la bibliothèque。",
+        "à la 与阴性单数名词 la bibliothèque 匹配。",
+        "à le 错误，因为 bibliothèque 前的冠词是 la，不是 le。",
+        "à les 用于复数名词，而 bibliothèque 是单数；复数时也应缩合为 aux。"
+      ]
+    },
+    {
+      sentence: "Après les cours, je vais ___ boulangerie pour acheter du pain.",
+      options: ["à le", "au", "à les", "à la"],
+      answer: 3,
+      explanation: "boulangerie 是阴性单数名词，前面用 la boulangerie；表示“去面包店”用 à la boulangerie。",
+      why: [
+        "à le 错误，boulangerie 是阴性名词，不能用 le。",
+        "au 用于阳性单数名词，如 le parc、le musée，不能搭配 la boulangerie。",
+        "à les 用于复数名词，而 boulangerie 是单数；复数时应使用 aux。",
+        "à la 与 la boulangerie 匹配，符合“去面包店买面包”的语境。"
+      ]
+    },
+    {
+      sentence: "Le week-end, nous allons ___ parc pour jouer au football.",
+      options: ["au", "à la", "à le", "à les"],
+      answer: 0,
+      explanation: "parc 是阳性单数名词，前面用 le parc；à + le 缩合为 au。",
+      why: [
+        "au 是 à + le 的缩合，与 le parc 匹配。",
+        "à la 用于阴性单数名词，不能搭配 le parc。",
+        "à le 没有缩合，正确形式是 au。",
+        "à les 不是正确形式；à + les 应缩合为 aux，且 parc 是单数。"
+      ]
+    },
+    {
+      sentence: "Ce soir, mes amis vont ___ théâtre.",
+      options: ["à la", "au", "à le", "à les"],
+      answer: 1,
+      explanation: "théâtre 是阳性单数名词，前面用 le théâtre；à + le 缩合为 au。",
+      why: [
+        "à la 用于阴性单数名词，不能搭配 le théâtre。",
+        "au 是 à + le 的缩合，与 le théâtre 匹配。",
+        "à le 没有缩合，阳性单数地点名词应写作 au。",
+        "à les 用于复数名词，而 théâtre 在这里是单数；复数时应使用 aux。"
+      ]
+    }
+  ];
+
+  let currentQuestions = ALL_QUESTIONS;
+  let answers = new Array(ALL_QUESTIONS.length).fill(null);
+  let submitted = false;
+  let score = 0;
+
+  const questionList = document.getElementById("questionList");
+  const progressFill = document.getElementById("progressFill");
+  const progressText = document.getElementById("progressText");
+  const errorBanner = document.getElementById("errorBanner");
+  const resultSection = document.getElementById("resultSection");
+  const actionBar = document.getElementById("actionBar");
+  const submitBtn = document.getElementById("submitBtn");
+
+  function updateProgress() {
+    const answered = answers.filter(function (answer) { return answer !== null; }).length;
+    progressText.textContent = "已作答 " + answered + " / " + currentQuestions.length;
+    progressFill.style.width = (answered / currentQuestions.length) * 100 + "%";
+  }
+
+  function showError(message) {
+    errorBanner.textContent = message;
+    errorBanner.classList.add("show");
+  }
+
+  function hideError() {
+    errorBanner.textContent = "";
+    errorBanner.classList.remove("show");
+  }
+
+  function selectOption(questionIndex, optionIndex) {
+    if (submitted) return;
+    answers[questionIndex] = optionIndex;
+
+    const card = questionList.children[questionIndex];
+    card.querySelectorAll(".option").forEach(function (optionEl, index) {
+      optionEl.classList.toggle("selected", index === optionIndex);
+      optionEl.setAttribute("aria-checked", index === optionIndex ? "true" : "false");
+    });
+
+    card.classList.remove("missing");
+    hideError();
+    updateProgress();
+  }
+
+  function renderQuestions() {
+    questionList.innerHTML = "";
+
+    currentQuestions.forEach(function (question, questionIndex) {
+      const card = document.createElement("article");
+      card.className = "question-card";
+      card.dataset.index = questionIndex;
+
+      const selected = answers[questionIndex];
+
+      const optionsHtml = question.options.map(function (option, optionIndex) {
+        let classes = ["option"];
+        let marker = "";
+
+        if (submitted) {
+          classes.push("disabled");
+          if (optionIndex === question.answer) classes.push("correct");
+          if (optionIndex === selected && selected !== question.answer) classes.push("wrong");
+          if (optionIndex === question.answer) marker = "✓";
+          else if (optionIndex === selected) marker = "✗";
+        } else if (selected === optionIndex) {
+          classes.push("selected");
+        }
+
+        return (
+          '<div class="' + classes.join(" ") + '" data-option="' + optionIndex + '" role="radio" aria-checked="' + (selected === optionIndex ? "true" : "false") + '" tabindex="0">' +
+            '<span class="marker">' + marker + "</span>" +
+            '<span class="option-text" lang="fr">' + option + "</span>" +
+          "</div>"
+        );
+      }).join("");
+
+      let explanationHtml = "";
+      if (submitted) {
+        const selectedText = selected === null ? "未作答" : question.options[selected];
+        const yourAnswerClass = selected === question.answer ? "correct-text" : "wrong-text";
+
+        const whyItems = question.why.map(function (reason, optionIndex) {
+          const itemClass = optionIndex === question.answer ? "why-correct" : "why-wrong";
+          return (
+            '<li class="' + itemClass + '"><strong lang="fr">' + question.options[optionIndex] + "</strong>：" + reason + "</li>"
+          );
+        }).join("");
+
+        explanationHtml =
+          '<div class="explanation">' +
+            '<p class="your-answer ' + yourAnswerClass + '"><strong>你的选择：</strong>' + selectedText + "</p>" +
+            '<p><strong>正确答案：</strong><span lang="fr">' + question.options[question.answer] + "</span></p>" +
+            "<p><strong>解析：</strong>" + question.explanation + "</p>" +
+            '<ul class="why-list">' + whyItems + "</ul>" +
+          "</div>";
+      }
+
+      const sentenceHtml = question.sentence.replace(
+        "___",
+        '<span class="blank" aria-hidden="true">&nbsp;</span>'
+      );
+
+      card.innerHTML =
+        '<div class="q-title">第 ' + (questionIndex + 1) + " 题</div>" +
+        '<p class="sentence" lang="fr">' + sentenceHtml + "</p>" +
+        '<div class="options" role="radiogroup">' + optionsHtml + "</div>" +
+        explanationHtml;
+
+      questionList.appendChild(card);
+    });
+  }
+
+  function renderResult() {
+    const wrongCount = currentQuestions.length - score;
+    const tip = score === currentQuestions.length
+      ? "全部答对，本轮没有错题。"
+      : "本轮有 " + wrongCount + " 道错题，可逐题查看解析。";
+
+    resultSection.innerHTML =
+      "<h2>本轮成绩</h2>" +
+      '<div class="score">' + score + '<span class="score-total"> / ' + currentQuestions.length + "</span></div>" +
+      '<p class="result-tip">' + tip + "</p>" +
+      '<div class="result-actions">' +
+        (wrongCount > 0 ? '<button type="button" id="wrongBtn" class="btn btn-secondary">只练错题</button>' : "") +
+        '<button type="button" id="resetBtn" class="btn btn-primary">全部重做</button>' +
+      "</div>";
+
+    resultSection.style.display = "block";
+
+    const wrongBtn = document.getElementById("wrongBtn");
+    if (wrongBtn) wrongBtn.addEventListener("click", startWrongPractice);
+    document.getElementById("resetBtn").addEventListener("click", resetAll);
+  }
+
+  function startWrongPractice() {
+    const wrongQuestions = currentQuestions.filter(function (question, index) {
+      return answers[index] !== question.answer;
+    });
+    if (wrongQuestions.length === 0) return;
+    startRound(wrongQuestions);
+  }
+
+  function resetAll() {
+    startRound(ALL_QUESTIONS);
+  }
+
+  function startRound(questions) {
+    currentQuestions = questions;
+    answers = new Array(questions.length).fill(null);
+    submitted = false;
+    score = 0;
+
+    resultSection.style.display = "none";
+    resultSection.innerHTML = "";
+    actionBar.style.display = "flex";
+    hideError();
+
+    renderQuestions();
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  questionList.addEventListener("click", function (event) {
+    const optionEl = event.target.closest(".option");
+    if (!optionEl) return;
+
+    const card = optionEl.closest(".question-card");
+    const questionIndex = Number(card.dataset.index);
+    const optionIndex = Number(optionEl.dataset.option);
+    selectOption(questionIndex, optionIndex);
+  });
+
+  questionList.addEventListener("keydown", function (event) {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    const optionEl = event.target.closest(".option");
+    if (!optionEl) return;
+
+    event.preventDefault();
+    const card = optionEl.closest(".question-card");
+    selectOption(Number(card.dataset.index), Number(optionEl.dataset.option));
+  });
+
+  submitBtn.addEventListener("click", function () {
+    const firstMissing = answers.findIndex(function (answer) { return answer === null; });
+
+    if (firstMissing !== -1) {
+      showError("请先完成第 " + (firstMissing + 1) + " 题，再交卷。");
+      const card = questionList.children[firstMissing];
+      card.classList.add("missing");
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    submitted = true;
+    score = currentQuestions.reduce(function (sum, question, index) {
+      return sum + (answers[index] === question.answer ? 1 : 0);
+    }, 0);
+
+    renderQuestions();
+    renderResult();
+    actionBar.style.display = "none";
+    resultSection.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  startRound(ALL_QUESTIONS);
+</script>
+</body>
+</html>
